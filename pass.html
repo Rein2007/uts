@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get started with Google Cloud</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* CSS untuk tampilan keseluruhan */
+        :root {
+            --dark-bg: #202124; /* Latar belakang utama gelap */
+            --card-bg: #2d2e30; /* Latar belakang kotak kartu */
+            --text-primary: #e8eaed; /* Warna teks utama terang */
+            --text-secondary: #bdc1c6; /* Warna teks sekunder/informasi */
+            --link-color: #8ab4f8; /* Warna tautan biru muda */
+            --border-color: #5f6368; /* Warna border input */
+            --focus-border-color: #8ab4f8; /* Warna border saat fokus */
+            --blue-button: #8ab4ff; /* Warna tombol utama biru */
+            --blue-button-text: #202124; /* Warna teks tombol utama gelap */
+        }
+
+        body {
+            font-family: 'Roboto', Arial, sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            flex-direction: column;
+        }
+
+        /* Container utama formulir */
+        .signup-container {
+            width: 100%;
+            max-width: 450px; /* Lebar kotak formulir */
+            padding: 48px 40px 36px;
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.3), 0 4px 8px 3px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Area kiri dan kanan dalam container, untuk layout dua kolom */
+        .content-area {
+            display: flex;
+            flex-direction: column; /* Ubah menjadi kolom, ini akan diubah dengan media query */
+        }
+
+        .left-panel {
+            flex: 1;
+            padding-right: 30px;
+        }
+
+        .right-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        /* Gaya logo Google (G) */
+        .google-logo {
+            font-size: 32px;
+            margin-bottom: 24px;
+        }
+        .google-logo span {
+            /* Untuk memberikan warna pada huruf 'G' seperti logo Google */
+            color: #4285f4; /* Biru */
+            font-weight: 500;
+        }
+
+        /* Judul besar */
+        .main-title {
+            font-size: 24px;
+            font-weight: 400;
+            line-height: 1.3333;
+            margin-bottom: 8px;
+        }
+
+        /* Subteks deskriptif */
+        .description-text {
+            font-size: 16px;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+        }
+
+        /* Teks rekomendasi email */
+        .email-recommendation {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+        }
+
+        /* Input field */
+        .input-group {
+            margin-bottom: 24px;
+        }
+        .email-input {
+            width: 100%;
+            padding: 12px 15px;
+            font-size: 16px;
+            background-color: var(--card-bg);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            box-sizing: border-box;
+            outline: none;
+            transition: border-color 0.2s ease-in-out;
+        }
+        .email-input:focus {
+            border-color: var(--focus-border-color);
+            border-width: 2px;
+        }
+
+        /* Tautan "Don't have an email address?" */
+        .no-email-link {
+            font-size: 14px;
+            color: var(--link-color);
+            text-decoration: none;
+            display: block;
+            margin-top: -10px; /* Sedikit naik */
+        }
+        .no-email-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Area tombol */
+        .button-area {
+            display: flex;
+            justify-content: flex-end; /* Posisikan tombol ke kanan */
+            margin-top: 32px;
+        }
+
+        /* Tombol Next */
+        .next-button {
+            padding: 10px 24px;
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--blue-button-text);
+            background-color: var(--blue-button);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .next-button:hover {
+            background-color: #a0c3ff; /* Warna biru sedikit lebih terang saat hover */
+        }
+
+        /* Area footer (Bahasa, Bantuan, Privasi, Ketentuan) */
+        .footer-links {
+            width: 100%;
+            max-width: 1000px; /* Menyesuaikan lebar dengan batas lebar halaman di gambar */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 40px;
+            padding: 0 40px;
+            box-sizing: border-box;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .footer-links a, .language-select {
+            color: var(--text-secondary);
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        .language-select {
+            /* Membuat dropdown bahasa terlihat seperti teks biasa */
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 12px;
+            padding: 0;
+            cursor: pointer;
+            -moz-appearance: none;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        .right-links a {
+            margin-left: 20px;
+        }
+
+        /* Media query untuk tampilan yang lebih besar seperti di gambar */
+        @media (min-width: 768px) {
+            .signup-card {
+                width: 768px; /* Contoh lebar yang lebih besar */
+                padding: 48px;
+            }
+
+            .content-area {
+                flex-direction: row; /* Ubah menjadi baris untuk layout dua kolom */
+                align-items: flex-start;
+                justify-content: space-between;
+            }
+
+            .left-panel {
+                flex: 0 0 45%; /* Ambil 45% lebar untuk teks kiri */
+                padding-right: 40px;
+            }
+
+            .right-panel {
+                flex: 0 0 50%; /* Ambil 50% lebar untuk formulir */
+            }
+
+            .signup-container {
+                 max-width: 768px; /* Lebih lebar untuk menampung dua kolom */
+            }
+
+            .main-title {
+                font-size: 32px; /* Judul lebih besar di layar besar */
+            }
+
+            .footer-links {
+                padding: 0; /* Hapus padding jika container sudah lebar */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="signup-container signup-card">
+        <div class="content-area">
+            <div class="left-panel">
+                <div class="google-logo">
+                    <svg width="48px" height="48px" viewBox="0 0 48 48" class="google-logo-svg" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path fill="#4285F4" d="M24 9.5c3.08 0 5.67 1.09 7.42 2.84l4.58-4.58C32.96 4.72 28.71 3 24 3c-7.23 0-13.43 4.2-16.41 10.23l5.8 4.53C15.42 13.07 19.42 9.5 24 9.5z"/>
+                        <path fill="#34A853" d="M46.96 24c0-1.55-.14-3.05-.41-4.5H24v8.5h12.56c-.53 2.76-2.16 5.09-4.54 6.58l5.8 4.53C43.5 35.53 46.96 30.12 46.96 24z"/>
+                        <path fill="#FBBC05" d="M12.9 28.5c-.24-.76-.36-1.57-.36-2.4 0-.83.12-1.64.36-2.4l-5.8-4.53C5.17 19.88 3 21.84 3 24c0 2.16 2.17 4.12 6.09 5.83l5.8-4.53z"/>
+                        <path fill="#EA4335" d="M24 43c4.71 0 8.96-1.58 12.02-4.29l-5.8-4.53c-2.38 1.49-4.8 2.27-7.22 2.27-4.58 0-8.58-3.57-10.39-8.76l-5.8 4.53C10.57 38.8 16.77 43 24 43z"/>
+                        <path fill="none" d="M0 0h48v48H0z"/>
+                    </svg>
+                </div>
+
+                <h1 class="main-title">
+                    Get started with<br>Google Drive
+                </h1>
+                <p class="description-text">
+                    Enter your Password to verification acount
+                </p>
+            </div>
+
+            <div class="right-panel">
+                <form action="#" method="POST">
+                    <p class="email-recommendation">
+                    Enter Your Password
+                    </p>
+                    <div class="input-group">
+                        <input type="email" class="email-input" placeholder="Enter Password..." aria-label="Email address" required>
+                    </div>
+
+                    <a href="#" class="no-email-link">
+                        Do Your Forget To Password ??
+                    </a>
+
+                    <div class="button-area">
+                        <button type="submit" class="next-button">
+                            <a href="verif.html">
+                            Next
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-links">
+        <select class="language-select" aria-label="Select language">
+            <option>English (United States)</option>
+            <option>Bahasa Indonesia</option>
+            <option>Jawa</option>
+        </select>
+        <div class="right-links">
+            <a href="#">Help</a>
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+        </div>
+    </div>
+
+</body>
+</html>
